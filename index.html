@@ -1,0 +1,2236 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 烙角可麗露「親送專車」滿量就出發！</title>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ========================================
+       Design Tokens (Japanese Minimalist / Wabi-Sabi)
+       ======================================== */
+    :root {
+      --bg-washi: #F7F4EE;
+      --bg-card: #FFFFFF;
+      --bg-ivory: #FCFBF8;
+      --border-line: #E6DFD3;
+      --border-soft: #EDE7DC;
+      --color-caramel: #8B5E3C;
+      --color-cocoa: #4A3728;
+      --color-ink: #4E4237;
+      --color-muted: #7A6E63;
+      --color-matcha: #556B57;
+      --bg-matcha-soft: #EFF3EF;
+      --border-matcha: #C8D6C9;
+      --color-terracotta: #B85A4B;
+      --bg-terracotta-soft: #FBF1EF;
+      --border-terracotta: #E8C9C3;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 2px 12px rgba(74, 55, 40, 0.04);
+      --shadow-bar: 0 -4px 20px rgba(74, 55, 40, 0.06);
+      --shadow-modal: 0 18px 48px rgba(74, 55, 40, 0.16);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-washi);
+      color: var(--color-ink);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      word-spacing: normal;
+      text-align: left;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Uniform spacing & left alignment for all body copy */
+    p,
+    li,
+    label,
+    .prose-text {
+      text-align: left;
+      letter-spacing: 0.02em;
+      word-spacing: normal;
+      text-wrap: pretty;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+
+    /* Balanced wrapping for headings & centered short notices */
+    h1,
+    h2,
+    h3,
+    .balanced {
+      text-wrap: balance;
+    }
+
+    /* Keep short trailing phrases and numeric units intact without changing spacing */
+    .nb {
+      white-space: nowrap;
+    }
+
+    /* Hanging-indent grid for bullet / emoji / notice rows */
+    .hang-item {
+      display: grid;
+      grid-template-columns: 1.6em 1fr;
+      column-gap: 0.2em;
+      align-items: baseline;
+    }
+
+    .hang-marker {
+      display: inline-flex;
+      justify-content: center;
+      line-height: 1.75;
+      user-select: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========================================
+       Page Container
+       ======================================== */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 16px 136px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 48px 24px 136px;
+      }
+    }
+
+    /* ========================================
+       Header / Hero
+       ======================================== */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      width: 100%;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(10.5px, 3.2vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--color-caramel);
+      margin: 0 0 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .hero-eyebrow {
+        gap: 10px;
+        letter-spacing: 0.08em;
+      }
+    }
+
+    .hero-eyebrow-text {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .hero-eyebrow .rule {
+      display: inline-block;
+      flex: 0 1 24px;
+      min-width: 6px;
+      height: 1px;
+      background-color: var(--border-line);
+    }
+
+    .hero-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      color: var(--color-cocoa);
+      margin: 0;
+      text-align: center;
+    }
+
+    /* 確保標題中每個詞組維持同一行，不在詞組中間斷行 */
+    .title-chunk {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      font-family: "Noto Serif TC", serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--color-caramel);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 32px;
+      }
+      .hero-subtitle {
+        font-size: 18px;
+      }
+    }
+
+    /* ========================================
+       Cards & Section Headers
+       ======================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-ivory {
+      background-color: var(--bg-ivory);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .section {
+      margin-top: 32px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-cocoa);
+      margin: 0;
+    }
+
+    .section-num {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-caramel);
+    }
+
+    .section-meta {
+      font-size: 12.5px;
+      color: var(--color-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ========================================
+       Service Summary Card
+       ======================================== */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-tile {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .service-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-caramel);
+      margin: 0 0 4px;
+    }
+
+    .service-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-cocoa);
+      margin: 0;
+    }
+
+    .conditions-box {
+      background-color: var(--bg-washi);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .conditions-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-cocoa);
+      margin: 0 0 10px;
+    }
+
+    .conditions-sub {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--color-muted);
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    /* External Google Maps links */
+    .map-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .map-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-card);
+      color: var(--color-cocoa);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      line-height: 1.3;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .map-pill-link.is-primary {
+      border-color: var(--color-caramel);
+      color: var(--color-caramel);
+      background-color: var(--bg-ivory);
+    }
+
+    .map-pill-link:hover {
+      background-color: var(--color-caramel);
+      border-color: var(--color-caramel);
+      color: #FFFFFF;
+    }
+
+    .map-pill-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .map-pill-link .ext-icon {
+      width: 12px;
+      height: 12px;
+      opacity: 0.78;
+    }
+
+    .map-inline-link {
+      color: var(--color-caramel);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .map-inline-link:hover {
+      color: var(--color-cocoa);
+    }
+
+    .map-origin-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    .notice-soft {
+      background-color: var(--bg-terracotta-soft);
+      border: 1px solid var(--border-terracotta);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .text-alert {
+      color: var(--color-terracotta);
+      font-weight: 600;
+    }
+
+    .text-strong {
+      color: var(--color-cocoa);
+      font-weight: 600;
+    }
+
+    .text-matcha {
+      color: var(--color-matcha);
+      font-weight: 600;
+    }
+
+    /* ========================================
+       Progress Bar Card (60 Canelés)
+       ======================================== */
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .progress-card.is-met {
+      background-color: var(--bg-matcha-soft);
+      border-color: var(--border-matcha);
+    }
+
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .progress-msg {
+      margin: 0;
+      font-weight: 500;
+      color: var(--color-terracotta);
+    }
+
+    .progress-card.is-met .progress-msg {
+      color: var(--color-matcha);
+      font-weight: 600;
+    }
+
+    .progress-count {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-washi);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-caramel);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .progress-card.is-met .progress-fill {
+      background-color: var(--color-matcha);
+    }
+
+    /* ========================================
+       Menu Items & Stepper Controls
+       ======================================== */
+    .item-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 560px) {
+      .item-card.is-canele {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .item-card.is-addon {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .item-info {
+      min-width: 0;
+    }
+
+    .item-name {
+      font-family: "Noto Serif TC", serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-cocoa);
+      margin: 0;
+    }
+
+    .item-card.is-addon .item-name {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .item-price {
+      font-size: 13.5px;
+      color: var(--color-caramel);
+      font-weight: 500;
+      margin: 3px 0 0;
+    }
+
+    .item-price-unit {
+      font-size: 12px;
+      color: var(--color-muted);
+      font-weight: 400;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 560px) {
+      .item-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    .quick-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-btn {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-ivory);
+      color: var(--color-cocoa);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--color-caramel);
+      background-color: var(--color-caramel);
+      color: #FFFFFF;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-washi);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      color: var(--color-cocoa);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(74, 55, 40, 0.08);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--color-caramel);
+      color: #FFFFFF;
+    }
+
+    .step-val {
+      width: 42px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--color-cocoa);
+      outline: none;
+      padding: 0;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Packaging reference hint */
+    .ref-hint {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-line);
+      border-left: 3px solid var(--color-caramel);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--color-ink);
+    }
+
+    /* ========================================
+       Form Controls
+       ======================================== */
+    .form-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--color-cocoa);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--color-terracotta);
+      margin-left: 2px;
+    }
+
+    .opt-tag {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--color-muted);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      background-color: var(--bg-ivory);
+      color: var(--color-cocoa);
+      font-family: inherit;
+      font-size: 14.5px;
+      letter-spacing: 0.02em;
+      padding: 11px 13px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #A0958A;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--color-caramel);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.12);
+    }
+
+    .field-input.is-invalid,
+    .field-select.is-invalid {
+      border-color: var(--color-terracotta);
+      background-color: var(--bg-terracotta-soft);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.65;
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: var(--color-muted);
+      margin: 5px 0 0;
+    }
+
+    .field-ok {
+      font-size: 12.5px;
+      color: var(--color-matcha);
+      font-weight: 500;
+      margin: 5px 0 0;
+    }
+
+    .field-err {
+      font-size: 12.5px;
+      color: var(--color-terracotta);
+      font-weight: 500;
+      margin: 5px 0 0;
+    }
+
+    .check-group {
+      background-color: var(--bg-washi);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-label {
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--color-ink);
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--color-matcha);
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    /* Validation banner */
+    .error-banner {
+      background-color: var(--bg-terracotta-soft);
+      border: 1px solid var(--border-terracotta);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-top: 24px;
+      color: var(--color-terracotta);
+    }
+
+    .error-banner-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    /* ========================================
+       Section 04 Warnings & Allergens
+       ======================================== */
+    .divider {
+      height: 1px;
+      background-color: var(--border-soft);
+      margin: 16px 0;
+      border: 0;
+    }
+
+    /* ========================================
+       Footer
+       ======================================== */
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    .site-footer p {
+      text-align: center;
+      margin: 4px 0;
+    }
+
+    .footer-brand {
+      font-family: "Noto Serif TC", serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-cocoa);
+    }
+
+    /* ========================================
+       Sticky Bottom Checkout Bar
+       ======================================== */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-line);
+      box-shadow: var(--shadow-bar);
+    }
+
+    .bottom-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    .bar-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--bg-terracotta-soft);
+      border: 1px solid var(--border-terracotta);
+      color: var(--color-terracotta);
+    }
+
+    .bar-badge.is-met {
+      background-color: var(--bg-matcha-soft);
+      border-color: var(--border-matcha);
+      color: var(--color-matcha);
+    }
+
+    .bar-total-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .bar-total-label {
+      font-size: 12px;
+      color: var(--color-muted);
+    }
+
+    .bar-total-amount {
+      font-family: "Noto Serif TC", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-cocoa);
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-caramel);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-cocoa);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary.is-copied {
+      background-color: var(--color-matcha);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--color-ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-washi);
+    }
+
+    /* ========================================
+       Modal (Two-Step Receipt & Copy)
+       ======================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(74, 55, 40, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-indicators {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .step-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-washi);
+      color: var(--color-muted);
+      font-weight: 500;
+    }
+
+    .step-pill.is-active {
+      background-color: var(--color-caramel);
+      color: #FFFFFF;
+    }
+
+    .step-pill.is-done {
+      background-color: var(--bg-matcha-soft);
+      color: var(--color-matcha);
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: var(--bg-washi);
+      color: var(--color-cocoa);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-cocoa);
+      margin: 0;
+      text-align: center;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--color-muted);
+      margin: 4px 0 0;
+      text-align: center;
+    }
+
+    .receipt-box {
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .receipt-table th {
+      background-color: var(--bg-ivory);
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--color-muted);
+      font-weight: 500;
+      padding: 9px 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .receipt-table th:first-child {
+      text-align: left;
+    }
+
+    .receipt-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: right;
+      color: var(--color-ink);
+    }
+
+    .receipt-table td:first-child {
+      text-align: left;
+      color: var(--color-cocoa);
+      font-weight: 500;
+    }
+
+    .receipt-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .receipt-total-bar {
+      background-color: var(--bg-ivory);
+      border-top: 1px solid var(--border-line);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .receipt-total-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-cocoa);
+    }
+
+    .receipt-total-sub {
+      font-size: 12px;
+      color: var(--color-muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .receipt-total-amount {
+      font-family: "Noto Serif TC", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-cocoa);
+    }
+
+    .info-summary {
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .info-summary-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-caramel);
+      margin: 0 0 4px;
+    }
+
+    .info-summary p {
+      margin: 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .modal-actions {
+        flex-direction: row;
+      }
+      .modal-actions .btn-secondary {
+        flex: 1;
+      }
+      .modal-actions .btn-primary {
+        flex: 1.5;
+      }
+    }
+
+    .remind-box {
+      background-color: var(--bg-matcha-soft);
+      border: 1px solid var(--border-matcha);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--color-cocoa);
+    }
+
+    .remind-box strong {
+      color: var(--color-matcha);
+    }
+
+    .copy-textarea {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid var(--border-line);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-ivory);
+      color: var(--color-ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      padding: 14px;
+      resize: none;
+    }
+
+    .copy-textarea:focus {
+      outline: none;
+      border-color: var(--color-caramel);
+    }
+
+    .copy-feedback {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-matcha);
+      margin: 0;
+    }
+
+    .copy-feedback.is-error {
+      color: var(--color-terracotta);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: 90vw;
+      background-color: var(--color-cocoa);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 20px rgba(74, 55, 40, 0.22);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ========================================
+         Header / Hero
+         ======================================== -->
+    <header class="hero">
+      <p class="hero-eyebrow">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="hero-eyebrow-text">CANELé du Quai 烙角可麗露廚房</span>
+        <span class="rule" aria-hidden="true"></span>
+      </p>
+      <h1 class="hero-title">
+        <span class="title-chunk">2027 烙角可麗露</span><wbr /><span class="title-chunk">「親送專車」</span>
+      </h1>
+      <p class="hero-subtitle balanced">滿量就出發！</p>
+    </header>
+
+    <!-- ========================================
+         Service Summary Card
+         ======================================== -->
+    <section class="card" aria-label="專車服務說明">
+      <div class="service-grid">
+        <div class="service-tile">
+          <p class="service-label">專車直送</p>
+          <p class="service-value">可指定日期＆<span class="nb">配送時間</span></p>
+        </div>
+        <div class="service-tile">
+          <p class="service-label">可配送時間及時段</p>
+          <p class="service-value tabular-nums"><span class="nb">週一至週四</span> <span class="nb">11:30–18:30</span></p>
+        </div>
+      </div>
+
+      <div class="conditions-box">
+        <h2 class="conditions-title balanced">
+          專車出動條件 <span class="conditions-sub">（須同時滿足<span class="nb">以下條件）</span></span>
+        </h2>
+        <ul class="clean-list">
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">・</span>
+            <span>訂購「<span class="text-strong"><span class="nb">滿 60 顆以上</span></span>」<span class="nb">可麗露。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">・</span>
+            <span>配送地點距離「烙角可麗露廚房」車程「<span class="text-strong"><span class="nb">35 公里內</span></span>」（依 Google Map 上的<span class="nb">公里數為主）。</span></span>
+          </li>
+        </ul>
+
+        <!-- 直接外部連結：Google Map 路線測距與廚房位置 -->
+        <div class="map-links-row">
+          <a
+            id="conditionDirLink"
+            class="map-pill-link is-primary"
+            href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x34693d94af068a29:0xdd55dbbe20097cdb"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="2.2"></circle>
+              <circle cx="18" cy="6" r="2.2"></circle>
+              <path d="M8.2 18h4.3a3.5 3.5 0 0 0 0-7h-1a3.5 3.5 0 0 1 0-7h4.3"></path>
+            </svg>
+            <span>開啟 Google Map 測算車程</span>
+            <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 4h6v6"></path>
+              <path d="M10 14L20 4"></path>
+              <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path>
+            </svg>
+          </a>
+
+          <a
+            id="conditionPlaceLink"
+            class="map-pill-link"
+            href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x34693d94af068a29:0xdd55dbbe20097cdb"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
+            </svg>
+            <span>查看烙角廚房位置</span>
+            <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 4h6v6"></path>
+              <path d="M10 14L20 4"></path>
+              <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path>
+            </svg>
+          </a>
+        </div>
+        <p class="map-origin-note">出發起點：353 苗栗縣南庄鄉南江村福南 17 鄰 41 號（烙角可麗露廚房）</p>
+      </div>
+
+      <div class="notice-soft">
+        <ul class="clean-list">
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>無論何種方式取貨後，須<span class="text-alert">冷凍保存</span><span class="nb">勿冷藏。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">💡</span>
+            <span>由於每日手工製作數量有限，單日額滿就會停止接單，建議大家提早卡位<span class="nb">預訂唷！</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Validation Summary Banner -->
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <p class="error-banner-title">請先確認以下項目後再繼續：</p>
+      <ul id="errorList" class="clean-list"></ul>
+    </div>
+
+    <!-- ========================================
+         Section 01 ｜ 選擇可麗露口味
+         ======================================== -->
+    <section id="section-canele" class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-num">01</span> ｜ 選擇可麗露口味
+        </h2>
+        <span class="section-meta">2027年第一季・須滿 <span class="nb">60 顆</span></span>
+      </div>
+
+      <!-- 60-piece Progress Bar -->
+      <div id="progressCard" class="progress-card">
+        <div class="progress-row">
+          <p id="progressMsg" class="progress-msg">
+            已選 0 / 60 顆，尚差 <span class="nb">60 顆</span>可啟動專車
+          </p>
+          <span class="progress-count tabular-nums">
+            <strong id="progressCount" style="color: var(--color-cocoa);">0</strong> / <span class="nb">60 顆</span>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="caneleList" class="item-list"></div>
+    </section>
+
+    <!-- ========================================
+         Section 02 ｜ 包裝加購
+         ======================================== -->
+    <section id="section-packaging" class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-num">02</span> ｜ 包裝加購
+        </h2>
+        <span class="section-meta">選填・不計入 <span class="nb">60 顆門檻</span></span>
+      </div>
+
+      <div id="packagingHint" class="ref-hint hidden"></div>
+      <div id="packagingList" class="item-list"></div>
+    </section>
+
+    <!-- ========================================
+         Section 03 ｜ 訂購人與配送資訊
+         ======================================== -->
+    <section id="section-form" class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-num">03</span> ｜ 訂購人與配送資訊
+        </h2>
+        <span class="section-meta">＊為必填項目</span>
+      </div>
+
+      <div class="card">
+        <div class="form-stack">
+          <div class="form-row-2">
+            <div id="field-name">
+              <label for="customerName" class="field-label">訂購人姓名<span class="req">*</span></label>
+              <input id="customerName" type="text" autocomplete="name" placeholder="請輸入您的姓名" class="field-input" />
+              <p id="err-name" class="field-err hidden"></p>
+            </div>
+
+            <div id="field-phone">
+              <label for="customerPhone" class="field-label">聯絡電話<span class="req">*</span></label>
+              <input id="customerPhone" type="tel" autocomplete="tel" placeholder="例如：0912-345-678" class="field-input tabular-nums" />
+              <p class="field-help">台灣手機（09開頭）或市話皆可</p>
+              <p id="err-phone" class="field-err hidden"></p>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div id="field-date">
+              <label for="deliveryDate" class="field-label">希望面交日期（<span class="nb">週一至週四</span>）<span class="req">*</span></label>
+              <input id="deliveryDate" type="date" min="2027-01-04" max="2027-12-31" value="2027-01-04" class="field-input tabular-nums" />
+              <p id="dateOk" class="field-ok hidden"></p>
+              <p id="err-date" class="field-err hidden"></p>
+            </div>
+
+            <div id="field-time">
+              <label for="deliveryTime" class="field-label">希望面交時間（<span class="nb">11:30–18:30</span>）<span class="req">*</span></label>
+              <select id="deliveryTime" class="field-select tabular-nums">
+                <option value="">請選擇面交時間</option>
+              </select>
+              <p id="err-time" class="field-err hidden"></p>
+            </div>
+          </div>
+
+          <div id="field-address">
+            <label for="deliveryAddress" class="field-label">面交地址（準確地點）<span class="req">*</span></label>
+            <input id="deliveryAddress" type="text" placeholder="請填寫完整縣市、區、路名門牌或準確地標" class="field-input" />
+            <p class="field-help">填寫準確地點方便專車準時<span class="nb">送達。</span></p>
+            <div class="map-links-row" style="margin-top: 8px;">
+              <a
+                id="addressMapLink"
+                class="map-pill-link is-primary"
+                href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x34693d94af068a29:0xdd55dbbe20097cdb"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+                  <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+                <span id="addressMapLinkText">開啟 Google Map 規劃車程路線</span>
+                <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6"></path>
+                  <path d="M10 14L20 4"></path>
+                  <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"></path>
+                </svg>
+              </a>
+            </div>
+            <p id="err-address" class="field-err hidden"></p>
+          </div>
+
+          <div id="field-checks" class="check-group">
+            <label class="hang-item check-label">
+              <span class="hang-marker">
+                <input id="checkDistance" type="checkbox" />
+              </span>
+              <span>我已用 <a id="checkboxMapLink" class="map-inline-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x34693d94af068a29:0xdd55dbbe20097cdb" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Map</a> 確認配送地點距離「烙角可麗露廚房」車程在 <span class="text-strong"><span class="nb">35 公里內</span></span><span class="req">*</span></span>
+            </label>
+            <p id="err-checkDistance" class="field-err hidden" style="margin: -4px 0 0 1.8em;"></p>
+
+            <label class="hang-item check-label">
+              <span class="hang-marker">
+                <input id="checkFreeze" type="checkbox" />
+              </span>
+              <span>我已了解可麗露取貨後須<span class="text-strong">冷凍保存</span><span class="nb">勿冷藏</span><span class="req">*</span></span>
+            </label>
+            <p id="err-checkFreeze" class="field-err hidden" style="margin: -4px 0 0 1.8em;"></p>
+          </div>
+
+          <div>
+            <label for="orderNote" class="field-label">備註 <span class="opt-tag">（選填）</span></label>
+            <textarea id="orderNote" class="field-textarea" placeholder="如有加購紙盒請註明如何分裝，或填寫現場聯絡需求"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         Section 04 ｜ 注意事項與過敏原警語 (Webpage Only)
+         ======================================== -->
+    <section id="section-notices" class="section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="section-num">04</span> ｜ 注意事項與過敏原警語
+        </h2>
+        <span class="section-meta">請詳閱以下說明</span>
+      </div>
+
+      <div class="card card-ivory">
+        <ul class="clean-list">
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>以上部分產品含酒精<span class="nb">成分。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>產品皆含蛋、乳製品及麩質穀物（麵粉），如有過敏體質請避免<span class="nb">食用。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>部分產品含堅果類成分，如有過敏體質請避免<span class="nb">食用。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>可麗露「最佳賞味期」為 <span class="nb">3 天</span>，保存期限為 <span class="nb">7 天。</span></span>
+          </li>
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">📍</span>
+            <span>產品圖片僅供參考，以實體<span class="nb">為主。</span></span>
+          </li>
+        </ul>
+
+        <hr class="divider" />
+
+        <div class="hang-item" style="font-size: 13.5px; color: var(--color-cocoa); font-weight: 500;">
+          <span class="hang-marker" aria-hidden="true">－</span>
+          <span>所有預留／訂購／訂位，不管透過任何管道來訊，皆需收到烙角的回覆才算<span class="nb">成功。</span>如未收到回覆皆不<span class="nb">成立！</span><span class="nb">請見諒！</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         Footer
+         ======================================== -->
+    <footer class="site-footer">
+      <p class="footer-brand">CANELé du Quai 烙角可麗露廚房</p>
+      <p>2027「親送專車」滿量就出發・手工現烤・冷凍直送</p>
+    </footer>
+  </div>
+
+  <!-- ========================================
+       Sticky Bottom Checkout Bar
+       ======================================== -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div>
+        <div class="bar-meta">
+          <span>可麗露 <strong id="barCount" class="tabular-nums" style="color: var(--color-cocoa);">0</strong> 顆</span>
+          <span id="barBadge" class="bar-badge tabular-nums">差 60 顆</span>
+        </div>
+        <div class="bar-total-row">
+          <span class="bar-total-label">總金額</span>
+          <span id="barTotal" class="bar-total-amount tabular-nums">$0</span>
+        </div>
+      </div>
+      <button id="openConfirmBtn" type="button" class="btn-primary">確認訂單明細</button>
+    </div>
+  </div>
+
+  <!-- ========================================
+       Two-Step Confirmation & Copy Modal
+       ======================================== -->
+  <div id="orderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalStep1Title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div class="step-indicators">
+          <span id="stepPill1" class="step-pill is-active">步驟 1：核對金額</span>
+          <span id="stepPill2" class="step-pill">步驟 2：複製回傳</span>
+        </div>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="關閉視窗">&times;</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="modalStep1" class="modal-body">
+        <div>
+          <h3 id="modalStep1Title" class="modal-title balanced">核對訂單與總金額</h3>
+          <p class="modal-desc balanced">請再次確認品項數量、總金額與配送資訊是否正確無誤。</p>
+        </div>
+
+        <div class="receipt-box">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>品項</th>
+                <th>數量</th>
+                <th>單價</th>
+                <th>小計</th>
+              </tr>
+            </thead>
+            <tbody id="receiptRows"></tbody>
+          </table>
+          <div class="receipt-total-bar">
+            <div>
+              <span class="receipt-total-label">訂單總金額</span>
+              <span id="receiptCaneleCount" class="receipt-total-sub tabular-nums">（共 0 顆可麗露）</span>
+            </div>
+            <span id="receiptGrandTotal" class="receipt-total-amount tabular-nums">$0</span>
+          </div>
+        </div>
+
+        <div id="receiptInfo" class="info-summary"></div>
+
+        <div class="modal-actions">
+          <button id="backToEditBtn" type="button" class="btn-secondary">返回修改</button>
+          <button id="toStep2Btn" type="button" class="btn-primary">金額無誤，產生回傳文字</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="modalStep2" class="modal-body hidden">
+        <div class="remind-box">
+          <strong>最後一步！</strong>請點選下方按鈕複製訂單文字，貼上並回傳至「烙角」粉專，收到烙角回覆才算確認收到訂單唷。
+        </div>
+
+        <textarea id="orderTextOutput" class="copy-textarea" readonly aria-label="訂單回傳文字"></textarea>
+
+        <button id="copyBtn" type="button" class="btn-primary" style="width: 100%; padding: 14px 20px;">
+          一鍵複製訂單文字
+        </button>
+
+        <p id="copyFeedback" class="copy-feedback hidden"></p>
+
+        <div class="modal-actions">
+          <button id="backToStep1Btn" type="button" class="btn-secondary">返回核對</button>
+          <button id="doneCloseBtn" type="button" class="btn-secondary">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    // ========================================
+    // Menu Data & State
+    // ========================================
+    const MIN_CANELE = 60;
+
+    const CANELE_ITEMS = [
+      { id: 'classic', name: '經典原味', price: 90, unit: '顆' },
+      { id: 'shanwen', name: '山溫焦糖梅鹽', price: 95, unit: '顆' },
+      { id: 'amber', name: '紅琥珀（紅烏龍）', price: 95, unit: '顆' },
+      { id: 'cacao', name: 'カカオ（屏東可可）', price: 105, unit: '顆' },
+    ];
+
+    const PACKAGING_ITEMS = [
+      { id: 'box4', name: '經典紙盒（裝4顆）', price: 25, unit: '個' },
+      { id: 'carrier3', name: '手提紙盒（裝3盒）', price: 10, unit: '個' },
+      { id: 'kraft6', name: '小牛皮紙袋（裝6顆）', price: 2, unit: '個' },
+      { id: 'card', name: '食用說明卡（免費）', price: 0, unit: '張' },
+    ];
+
+    const TIME_SLOTS = [
+      '11:30', '12:00', '12:30', '13:00', '13:30',
+      '14:00', '14:30', '15:00', '15:30', '16:00',
+      '16:30', '17:00', '17:30', '18:00', '18:30',
+    ];
+
+    const WEEKDAYS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+    const state = {
+      canele: { classic: 0, shanwen: 0, amber: 0, cacao: 0 },
+      packaging: { box4: 0, carrier3: 0, kraft6: 0, card: 0 },
+    };
+
+    const formatMoney = (n) => '$' + n.toLocaleString('zh-TW');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[m]);
+    }
+
+    // ========================================
+    // Google Maps External Links
+    // ========================================
+    const KITCHEN_NAME = '烙角可麗露廚房';
+    const KITCHEN_ADDRESS = '353苗栗縣南庄鄉南江村福南17鄰41號';
+    const KITCHEN_PLACE_ID = 'ChIJKYoGr5Q9aTQR23wJIL7bVd0';
+
+    function buildKitchenPlaceUrl() {
+      const params = new URLSearchParams({
+        api: '1',
+        query: `${KITCHEN_NAME} ${KITCHEN_ADDRESS}`,
+        query_place_id: KITCHEN_PLACE_ID,
+      });
+      return `https://www.google.com/maps/search/?${params.toString()}`;
+    }
+
+    function buildDirectionsUrl(destinationText) {
+      const params = new URLSearchParams({
+        api: '1',
+        origin: KITCHEN_ADDRESS,
+        origin_place_id: KITCHEN_PLACE_ID,
+        travelmode: 'driving',
+      });
+      const dest = (destinationText || '').trim();
+      if (dest) {
+        params.set('destination', dest);
+      }
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    function updateMapLinks() {
+      try {
+        const placeUrl = buildKitchenPlaceUrl();
+        const addressVal = document.getElementById('deliveryAddress').value.trim();
+        const dirUrl = buildDirectionsUrl(addressVal);
+
+        const placeLink = document.getElementById('conditionPlaceLink');
+        if (placeLink) placeLink.href = placeUrl;
+
+        const conditionDirLink = document.getElementById('conditionDirLink');
+        if (conditionDirLink) conditionDirLink.href = buildDirectionsUrl('');
+
+        const checkboxMapLink = document.getElementById('checkboxMapLink');
+        if (checkboxMapLink) checkboxMapLink.href = dirUrl;
+
+        const addressMapLink = document.getElementById('addressMapLink');
+        const addressMapLinkText = document.getElementById('addressMapLinkText');
+        if (addressMapLink) addressMapLink.href = dirUrl;
+        if (addressMapLinkText) {
+          addressMapLinkText.textContent = addressVal
+            ? '用 Google Map 確認此地址車程距離'
+            : '開啟 Google Map 規劃車程路線';
+        }
+      } catch (err) {
+        console.error('更新 Google Map 連結失敗：', err);
+      }
+    }
+
+    // ========================================
+    // Render Lists
+    // ========================================
+    function renderMenu() {
+      const caneleContainer = document.getElementById('caneleList');
+      caneleContainer.innerHTML = CANELE_ITEMS.map((item) => `
+        <div class="item-card is-canele">
+          <div class="item-info">
+            <h3 class="item-name">${item.name}</h3>
+            <p class="item-price tabular-nums">${formatMoney(item.price)} <span class="item-price-unit">/ ${item.unit}</span></p>
+          </div>
+          <div class="item-actions">
+            <div class="quick-group">
+              <button type="button" class="quick-btn tabular-nums" onclick="changeQty('canele', '${item.id}', 4)">+4</button>
+              <button type="button" class="quick-btn tabular-nums" onclick="changeQty('canele', '${item.id}', 10)">+10</button>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" onclick="changeQty('canele', '${item.id}', -1)" aria-label="減少 ${item.name}">−</button>
+              <input id="qty-canele-${item.id}" type="number" inputmode="numeric" min="0" value="0" class="step-val tabular-nums" oninput="setQty('canele', '${item.id}', this.value)" aria-label="${item.name} 數量" />
+              <button type="button" class="step-btn" onclick="changeQty('canele', '${item.id}', 1)" aria-label="增加 ${item.name}">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const pkgContainer = document.getElementById('packagingList');
+      pkgContainer.innerHTML = PACKAGING_ITEMS.map((item) => `
+        <div class="item-card is-addon">
+          <div class="item-info">
+            <h3 class="item-name">${item.name}</h3>
+            <p class="item-price tabular-nums">${formatMoney(item.price)} <span class="item-price-unit">/ ${item.unit}</span></p>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" onclick="changeQty('packaging', '${item.id}', -1)" aria-label="減少 ${item.name}">−</button>
+            <input id="qty-packaging-${item.id}" type="number" inputmode="numeric" min="0" value="0" class="step-val tabular-nums" oninput="setQty('packaging', '${item.id}', this.value)" aria-label="${item.name} 數量" />
+            <button type="button" class="step-btn" onclick="changeQty('packaging', '${item.id}', 1)" aria-label="增加 ${item.name}">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const select = document.getElementById('deliveryTime');
+      TIME_SLOTS.forEach((slot) => {
+        const opt = document.createElement('option');
+        opt.value = slot;
+        opt.textContent = slot;
+        select.appendChild(opt);
+      });
+    }
+
+    // ========================================
+    // Quantity & Calculations
+    // ========================================
+    function changeQty(group, id, delta) {
+      const next = Math.max(0, (state[group][id] || 0) + delta);
+      state[group][id] = next;
+      const input = document.getElementById(`qty-${group}-${id}`);
+      if (input) input.value = next;
+      updateTotalsUI();
+    }
+
+    function setQty(group, id, raw) {
+      let val = parseInt(raw, 10);
+      if (Number.isNaN(val) || val < 0) val = 0;
+      state[group][id] = val;
+      updateTotalsUI();
+    }
+
+    function getTotals() {
+      let caneleCount = 0;
+      let caneleTotal = 0;
+      CANELE_ITEMS.forEach((item) => {
+        const q = state.canele[item.id] || 0;
+        caneleCount += q;
+        caneleTotal += q * item.price;
+      });
+
+      let pkgTotal = 0;
+      PACKAGING_ITEMS.forEach((item) => {
+        const q = state.packaging[item.id] || 0;
+        pkgTotal += q * item.price;
+      });
+
+      return {
+        caneleCount,
+        caneleTotal,
+        pkgTotal,
+        grandTotal: caneleTotal + pkgTotal,
+      };
+    }
+
+    function updateTotalsUI() {
+      const { caneleCount, grandTotal } = getTotals();
+      const pct = Math.min(100, (caneleCount / MIN_CANELE) * 100);
+
+      const card = document.getElementById('progressCard');
+      const msg = document.getElementById('progressMsg');
+      const fill = document.getElementById('progressFill');
+      document.getElementById('progressCount').textContent = caneleCount;
+      fill.style.width = `${pct}%`;
+
+      document.getElementById('barCount').textContent = caneleCount;
+      document.getElementById('barTotal').textContent = formatMoney(grandTotal);
+      const badge = document.getElementById('barBadge');
+
+      if (caneleCount >= MIN_CANELE) {
+        card.classList.add('is-met');
+        msg.textContent = `已達專車出動門檻（${caneleCount} 顆）✓`;
+        badge.classList.add('is-met');
+        badge.textContent = '已滿 60 顆';
+      } else {
+        const diff = MIN_CANELE - caneleCount;
+        card.classList.remove('is-met');
+        msg.innerHTML = `已選 ${caneleCount} / 60 顆，尚差 <span class="nb">${diff} 顆</span>可啟動專車`;
+        badge.classList.remove('is-met');
+        badge.textContent = `差 ${diff} 顆`;
+      }
+
+      const hint = document.getElementById('packagingHint');
+      if (caneleCount > 0) {
+        const boxes = Math.ceil(caneleCount / 4);
+        hint.innerHTML = `目前可麗露共 <strong class="tabular-nums">${caneleCount} 顆</strong>，若全數盒裝約需 <strong class="tabular-nums">${boxes} 個</strong>經典紙盒（<span class="nb">4顆／盒</span>）。`;
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    // ========================================
+    // Date & Form Validation
+    // ========================================
+    function checkWeekday(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return { valid: false, label: '' };
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+        return { valid: false, label: '' };
+      }
+      const day = dt.getDay();
+      return { valid: day >= 1 && day <= 4, label: WEEKDAYS[day] };
+    }
+
+    function validateDateInput() {
+      const input = document.getElementById('deliveryDate');
+      const okEl = document.getElementById('dateOk');
+      const errEl = document.getElementById('err-date');
+      const val = input.value;
+
+      if (!val) {
+        okEl.classList.add('hidden');
+        errEl.textContent = '請選擇希望面交日期';
+        errEl.classList.remove('hidden');
+        input.classList.add('is-invalid');
+        return false;
+      }
+
+      const { valid, label } = checkWeekday(val);
+      if (valid) {
+        okEl.textContent = `已選擇 ${val}（${label}），符合專車配送日`;
+        okEl.classList.remove('hidden');
+        errEl.classList.add('hidden');
+        input.classList.remove('is-invalid');
+        return true;
+      } else {
+        okEl.classList.add('hidden');
+        errEl.textContent = `您選擇的是 ${label}，親送專車僅限週一至週四配送`;
+        errEl.classList.remove('hidden');
+        input.classList.add('is-invalid');
+        return false;
+      }
+    }
+
+    function clearErrors() {
+      ['err-name', 'err-phone', 'err-time', 'err-address', 'err-checkDistance', 'err-checkFreeze'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+      ['customerName', 'customerPhone', 'deliveryTime', 'deliveryAddress'].forEach((id) => {
+        document.getElementById(id).classList.remove('is-invalid');
+      });
+      document.getElementById('errorBanner').classList.add('hidden');
+      document.getElementById('errorList').innerHTML = '';
+    }
+
+    function showErr(errId, inputId, msg) {
+      const el = document.getElementById(errId);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (inputId) document.getElementById(inputId).classList.add('is-invalid');
+    }
+
+    function validateAll() {
+      clearErrors();
+      const errors = [];
+      let firstTarget = null;
+      const addError = (msg, targetId) => {
+        errors.push(msg);
+        if (!firstTarget) firstTarget = targetId;
+      };
+
+      const { caneleCount } = getTotals();
+      if (caneleCount < MIN_CANELE) {
+        addError(`可麗露訂購須滿 60 顆以上，目前尚差 ${MIN_CANELE - caneleCount} 顆。`, 'section-canele');
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      if (!name) {
+        showErr('err-name', 'customerName', '請填寫訂購人姓名');
+        addError('請填寫訂購人姓名。', 'field-name');
+      }
+
+      const phoneRaw = document.getElementById('customerPhone').value.trim();
+      const phoneDigits = phoneRaw.replace(/[\s\-()]/g, '');
+      const validPhone = /^09\d{8}$/.test(phoneDigits) || /^0[2-8]\d{7,8}$/.test(phoneDigits);
+      if (!validPhone) {
+        showErr('err-phone', 'customerPhone', '請輸入正確的台灣手機或市話號碼');
+        addError('請填寫正確的聯絡電話。', 'field-phone');
+      }
+
+      if (!validateDateInput()) {
+        addError('希望面交日期僅限週一至週四，請重新選擇。', 'field-date');
+      }
+
+      const timeVal = document.getElementById('deliveryTime').value;
+      if (!timeVal) {
+        showErr('err-time', 'deliveryTime', '請選擇希望面交時間');
+        addError('請選擇希望面交時間。', 'field-time');
+      }
+
+      const address = document.getElementById('deliveryAddress').value.trim();
+      if (address.length < 6) {
+        showErr('err-address', 'deliveryAddress', '請填寫準確的面交地址（至少 6 個字）');
+        addError('請填寫準確的面交地址或地標。', 'field-address');
+      }
+
+      if (!document.getElementById('checkDistance').checked) {
+        showErr('err-checkDistance', null, '請勾選確認車程在 35 公里內');
+        addError('請勾選確認已用 Google Map 確認車程在 35 公里內。', 'field-checks');
+      }
+
+      if (!document.getElementById('checkFreeze').checked) {
+        showErr('err-checkFreeze', null, '請勾選確認了解須冷凍保存勿冷藏');
+        addError('請勾選確認了解取貨後須冷凍保存勿冷藏。', 'field-checks');
+      }
+
+      if (errors.length > 0) {
+        const banner = document.getElementById('errorBanner');
+        document.getElementById('errorList').innerHTML = errors.map((e) => `
+          <li class="hang-item">
+            <span class="hang-marker" aria-hidden="true">・</span>
+            <span>${e}</span>
+          </li>
+        `).join('');
+        banner.classList.remove('hidden');
+
+        if (caneleCount < MIN_CANELE) {
+          showToast(`尚差 ${MIN_CANELE - caneleCount} 顆可麗露才能啟動專車喔！`);
+        }
+
+        const el = document.getElementById(firstTarget || 'errorBanner');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+
+      return true;
+    }
+
+    // ========================================
+    // Two-Step Modal & Copy Logic
+    // ========================================
+    function setStep(step) {
+      const s1 = document.getElementById('modalStep1');
+      const s2 = document.getElementById('modalStep2');
+      const p1 = document.getElementById('stepPill1');
+      const p2 = document.getElementById('stepPill2');
+
+      if (step === 1) {
+        s1.classList.remove('hidden');
+        s2.classList.add('hidden');
+        p1.className = 'step-pill is-active';
+        p2.className = 'step-pill';
+      } else {
+        s1.classList.add('hidden');
+        s2.classList.remove('hidden');
+        p1.className = 'step-pill is-done';
+        p2.className = 'step-pill is-active';
+      }
+    }
+
+    function openConfirmModal() {
+      const { caneleCount, grandTotal } = getTotals();
+      const rows = [];
+
+      CANELE_ITEMS.forEach((item) => {
+        const q = state.canele[item.id] || 0;
+        if (q > 0) {
+          rows.push(`
+            <tr>
+              <td>${item.name}</td>
+              <td class="tabular-nums">${q} ${item.unit}</td>
+              <td class="tabular-nums">${formatMoney(item.price)}</td>
+              <td class="tabular-nums">${formatMoney(q * item.price)}</td>
+            </tr>
+          `);
+        }
+      });
+
+      PACKAGING_ITEMS.forEach((item) => {
+        const q = state.packaging[item.id] || 0;
+        if (q > 0) {
+          rows.push(`
+            <tr>
+              <td>${item.name}</td>
+              <td class="tabular-nums">${q} ${item.unit}</td>
+              <td class="tabular-nums">${formatMoney(item.price)}</td>
+              <td class="tabular-nums">${formatMoney(q * item.price)}</td>
+            </tr>
+          `);
+        }
+      });
+
+      document.getElementById('receiptRows').innerHTML = rows.join('');
+      document.getElementById('receiptCaneleCount').textContent = `（共 ${caneleCount} 顆可麗露）`;
+      document.getElementById('receiptGrandTotal').textContent = formatMoney(grandTotal);
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const dateVal = document.getElementById('deliveryDate').value;
+      const { label } = checkWeekday(dateVal);
+      const timeVal = document.getElementById('deliveryTime').value;
+      const address = document.getElementById('deliveryAddress').value.trim();
+      const note = document.getElementById('orderNote').value.trim() || '無';
+
+      document.getElementById('receiptInfo').innerHTML = `
+        <p class="info-summary-title">訂購人與配送資訊</p>
+        <p>訂購人姓名：${escapeHtml(name)}</p>
+        <p>聯絡電話：<span class="tabular-nums">${escapeHtml(phone)}</span></p>
+        <p>希望日期／時間：<span class="tabular-nums">${dateVal}</span>（${label}）<span class="tabular-nums">${timeVal}</span></p>
+        <p>面交地址：${escapeHtml(address)} <a class="map-inline-link" style="font-size: 12px; margin-left: 4px;" href="${escapeHtml(buildDirectionsUrl(address))}" target="_blank" rel="noopener noreferrer">查看 Google Map 車程 ↗</a></p>
+        <p>備註：${escapeHtml(note)}</p>
+      `;
+
+      resetCopyUI();
+      setStep(1);
+      document.getElementById('orderModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('orderModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function buildOrderText() {
+      const { caneleCount, grandTotal } = getTotals();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const dateVal = document.getElementById('deliveryDate').value;
+      const { label } = checkWeekday(dateVal);
+      const timeVal = document.getElementById('deliveryTime').value;
+      const address = document.getElementById('deliveryAddress').value.trim();
+      const note = document.getElementById('orderNote').value.trim() || '無';
+
+      const caneleLines = CANELE_ITEMS
+        .filter((i) => state.canele[i.id] > 0)
+        .map((i) => `${i.name} * ${state.canele[i.id]} = ${formatMoney(state.canele[i.id] * i.price)}`);
+
+      const pkgLines = PACKAGING_ITEMS
+        .filter((i) => state.packaging[i.id] > 0)
+        .map((i) => `${i.name} * ${state.packaging[i.id]} = ${formatMoney(state.packaging[i.id] * i.price)}`);
+
+      return [
+        '【2027 烙角可麗露｜親送專車預訂單】',
+        '',
+        `訂購人姓名：${name}`,
+        `聯絡電話：${phone}`,
+        `希望日期：${dateVal}（${label}）`,
+        `希望時間：${timeVal}`,
+        `面交地址（準確地點）：${address}`,
+        '',
+        `■ 可麗露明細（共 ${caneleCount} 顆）`,
+        ...caneleLines,
+        '',
+        '■ 包裝加購明細',
+        ...(pkgLines.length > 0 ? pkgLines : ['無']),
+        '',
+        `備註：${note}`,
+        '',
+        `確認總金額：${formatMoney(grandTotal)} 元`,
+        '確認勾選：已確認 35 公里內／已了解冷凍保存勿冷藏',
+        '—————————————',
+        '※ 須收到烙角可麗露廚房粉專(Fb/IG/@line)回覆確認，訂單才算成立唷！',
+      ].join('\n');
+    }
+
+    function resetCopyUI() {
+      const btn = document.getElementById('copyBtn');
+      const fb = document.getElementById('copyFeedback');
+      btn.textContent = '一鍵複製訂單文字';
+      btn.classList.remove('is-copied');
+      fb.classList.add('hidden');
+      fb.classList.remove('is-error');
+    }
+
+    async function copyOrderText() {
+      const textarea = document.getElementById('orderTextOutput');
+      const text = textarea.value;
+      let copied = false;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          textarea.focus();
+          textarea.select();
+          textarea.setSelectionRange(0, 99999);
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+      }
+
+      const btn = document.getElementById('copyBtn');
+      const fb = document.getElementById('copyFeedback');
+
+      if (copied) {
+        btn.textContent = '✓ 已複製！';
+        btn.classList.add('is-copied');
+        fb.textContent = '已複製！請貼上回傳私訊至烙角可麗露廚房IG/FB粉專或LINE@:@zcr2341l(請加上@、最後為小寫英文L)';
+        fb.classList.remove('hidden', 'is-error');
+      } else {
+        fb.textContent = '請長按上方文字框全選並手動複製喔！';
+        fb.classList.remove('hidden');
+        fb.classList.add('is-error');
+      }
+    }
+
+    // ========================================
+    // Init Events
+    // ========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateTotalsUI();
+      validateDateInput();
+      updateMapLinks();
+
+      document.getElementById('deliveryAddress').addEventListener('input', updateMapLinks);
+      document.getElementById('deliveryDate').addEventListener('input', validateDateInput);
+      document.getElementById('deliveryDate').addEventListener('change', validateDateInput);
+
+      document.getElementById('openConfirmBtn').addEventListener('click', () => {
+        if (validateAll()) openConfirmModal();
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('backToEditBtn').addEventListener('click', closeModal);
+      document.getElementById('doneCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('backToStep1Btn').addEventListener('click', () => setStep(1));
+
+      document.getElementById('toStep2Btn').addEventListener('click', () => {
+        document.getElementById('orderTextOutput').value = buildOrderText();
+        resetCopyUI();
+        setStep(2);
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', copyOrderText);
+
+      document.getElementById('orderModal').addEventListener('click', (e) => {
+        if (e.target.id === 'orderModal') closeModal();
+      });
+    });
+  </script>
+</body>
+</html>
+```
